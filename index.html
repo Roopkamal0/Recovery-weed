@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recovery90">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Recovery90</title>
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#1c2821;--line:#34483a;--green:#8ee4a5;--muted:#a9b8ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f1f5f2;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}h1{font-size:30px;margin:0 0 5px}h2{font-size:18px;margin:0 0 13px}.sub,.small{color:var(--muted);font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#26372c;padding:13px;border-radius:12px}.stat strong{display:block;color:var(--green);font-size:25px;margin:5px 0}.progress{height:10px;background:#34483a;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--green);width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}label{display:block;color:#c5d4c9;font-size:14px;margin:12px 0 6px}input:not([type=checkbox]),select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #45584a;background:#111b15;color:white;font:inherit}input[type=checkbox]{accent-color:var(--green);width:18px;height:18px}.check{display:flex;align-items:center;gap:9px;margin:11px 0}.check label{margin:0}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.day{padding:11px 2px;text-align:center;border-radius:8px;background:#2a382e;color:#fff;border:1px solid transparent;font-size:13px}.day.clean{background:#276a43}.day.use{background:#854343}.day.selected{border:2px solid var(--green)}button{border:0;border-radius:10px;padding:13px 15px;background:var(--green);color:#102016;font-weight:700;font-size:14px;cursor:pointer}.secondary{background:#34483a;color:#fff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}.symptoms{display:grid;grid-template-columns:1fr 1fr;gap:3px}.muted{color:var(--muted)}.milestone{padding:7px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><h1>🌱 RECOVERY90</h1><div class="sub">WEED-FREE • CIGARETTE-FREE • STRONGER</div><p class="sub">Your recovery, one honest day at a time.</p></header>
+
+<section class="card">
+ <div class="row"><b>90-day progress</b><b id="pct">0%</b></div>
+ <div class="progress" style="margin:10px 0"><div class="bar" id="bar"></div></div>
+ <div class="small" id="progressText">Day 1 of 90</div>
+ <div class="grid" style="margin-top:13px">
+  <div class="stat">Cannabis-free streak<strong id="weedStreak">0</strong><span class="small">days</span></div>
+  <div class="stat">Cigarette-free streak<strong id="cigStreak">0</strong><span class="small">days</span></div>
+  <div class="stat">Logged days<strong id="logged">0</strong></div>
+  <div class="stat">Money saved<strong id="saved">₹0</strong></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>📅 Your 90-day calendar</h2>
+ <label for="start">Recovery start date</label><input type="date" id="start">
+ <div class="days" id="calendar"></div>
+ <p class="small">🟢 Both avoided · 🔴 Use recorded · Grey = not logged</p>
+</section>
+
+<section class="card">
+ <h2>📝 Daily check-in</h2>
+ <label for="date">Choose date</label><input type="date" id="date">
+ <div class="check"><input type="checkbox" id="weed"><label for="weed">I used cannabis today</label></div>
+ <div class="check"><input type="checkbox" id="cig"><label for="cig">I smoked cigarettes today</label></div>
+ <label for="wc">Cannabis cravings: <span id="wcv">0</span>/10</label><input type="range" id="wc" min="0" max="10" value="0">
+ <label for="cc">Cigarette cravings: <span id="ccv">0</span>/10</label><input type="range" id="cc" min="0" max="10" value="0">
+ <label for="mood">Mood</label><select id="mood"><option>Good 😊</option><option>Normal 🙂</option><option>Anxious 😟</option><option>Irritated 😤</option><option>Sad 😔</option><option>Low motivation</option></select>
+ <label for="sleep">Sleep (hours)</label><input type="number" id="sleep" min="0" max="24" step=".5" value="8">
+ <label for="energy">Energy</label><select id="energy"><option>Normal</option><option>High</option><option>Low</option></select>
+ <label>Withdrawal symptoms</label>
+ <div class="symptoms">
+  <div class="check"><input type="checkbox" class="sym" value="Headache"><label>Headache</label></div>
+  <div class="check"><input type="checkbox" class="sym" value="Irritability"><label>Irritability</label></div>
+  <div class="check"><input type="checkbox" class="sym" value="Insomnia"><label>Insomnia</label></div>
+  <div class="check"><input type="checkbox" class="sym" value="Anxiety"><label>Anxiety</label></div>
+  <div class="check"><input type="checkbox" class="sym" value="Restlessness"><label>Restlessness</label></div>
+  <div class="check"><input type="checkbox" class="sym" value="Low appetite"><label>Low appetite</label></div>
+  <div class="check"><input type="checkbox" class="sym" value="Vivid dreams"><label>Vivid dreams</label></div>
+ </div>
+ <label for="exercise">Exercise / gym</label><select id="exercise"><option>Gym / workout</option><option>Walk</option><option>Rest day</option><option>No exercise</option></select>
+ <label for="money">Money not spent today (₹)</label><input type="number" id="money" min="0" value="0">
+ <label for="trigger">Craving triggers</label><textarea id="trigger" rows="2" placeholder="Stress, friends, boredom..."></textarea>
+ <label for="notes">Today's thoughts / wins</label><textarea id="notes" rows="3" placeholder="Anything you want to remember..."></textarea>
+ <div class="actions"><button id="save">Save daily log ✓</button><button class="secondary" id="clear">Clear form</button></div>
+ <p class="small" id="message" role="status"></p>
+</section>
+
+<section class="card"><h2>🏆 Milestones</h2><div id="milestones"></div></section>
+
+<section class="card">
+ <h2>🔐 Private data & backup</h2>
+ <p class="notice">Your entries are stored locally in this browser on this iPhone. They are not sent to a server. Export a backup regularly. Clearing Safari website data or deleting the app shortcut may remove local records.</p>
+ <div class="actions"><button id="export">Export backup</button><button class="secondary" id="importBtn">Restore backup</button></div>
+ <input class="hidden" type="file" id="file" accept="application/json,.json">
+ <p class="notice" id="backupMsg"></p>
+</section>
+<section class="card">
+ <h2>❤️ Remember</h2>
+ <p class="notice">A slip does not erase your progress. Log it honestly and continue. Cannabis withdrawal can affect sleep, mood and appetite; nicotine cravings can be intense. If symptoms feel severe or you need help quitting, speak with a healthcare professional. A pharmacist or doctor can help you choose nicotine replacement safely.</p>
+</section>
+<footer class="notice">Recovery90 • Private, offline-first personal tracker</footer>
+</main>
+<script>
+const KEY='recovery90-data-v1', $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let state={start:today(),logs:{}};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+$('start').value=state.start;$('date').value=today();
+const keyDate=d=>{let x=new Date(d+'T12:00:00');return isNaN(x)?'':todayFromDate(x)};
+function todayFromDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function dayNo(d){return Math.floor((new Date(d+'T12:00:00')-new Date(state.start+'T12:00:00'))/86400000)+1}
+function getLog(d){return state.logs[d]||null}
+function streak(field){let n=0,d=new Date(today()+'T12:00:00');while(todayFromDate(d)>=state.start){let l=getLog(todayFromDate(d));if(!l||l[field])break;n++;d.setDate(d.getDate()-1)}return n}
+function render(){
+ let entries=Object.values(state.logs),count=entries.length,clean=entries.filter(x=>!x.weed&&!x.cig).length;
+ $('logged').textContent=count;$('saved').textContent='₹'+entries.reduce((a,x)=>a+(+x.money||0),0).toFixed(0);
+ $('weedStreak').textContent=streak('weed');$('cigStreak').textContent=streak('cig');
+ let pct=Math.round(count/90*100);$('pct').textContent=pct+'%';$('bar').style.width=Math.min(pct,100)+'%';
+ $('progressText').textContent='Day '+Math.min(90,Math.max(1,dayNo(today())))+' of 90 • '+count+' logged days';
+ let cal=$('calendar');cal.innerHTML='';
+ for(let i=1;i<=90;i++){let dt=new Date(state.start+'T12:00:00');dt.setDate(dt.getDate()+i-1);let k=todayFromDate(dt),l=getLog(k),b=document.createElement('button');b.className='day'+(l?((l.weed||l.cig)?' use':' clean'):'')+(k===$('date').value?' selected':'');b.textContent=i;b.title=k;b.onclick=()=>{$('date').value=k;load()};cal.appendChild(b)}
+ $('milestones').innerHTML=[[1,'First day'],[3,'Three days'],[7,'One week'],[14,'Two weeks'],[30,'One month'],[60,'Two months'],[90,'90 days! 🏆']].map(([n,t])=>`<div class="milestone">${count>=n?'✅':'🔒'} ${t}</div>`).join('');
+}
+function load(){
+ let d=$('date').value,l=getLog(d)||{};
+ $('weed').checked=!!l.weed;$('cig').checked=!!l.cig;$('wc').value=l.wc||0;$('cc').value=l.cc||0;
+ $('wcv').textContent=$('wc').value;$('ccv').textContent=$('cc').value;
+ $('mood').value=l.mood||'Good 😊';$('sleep').value=l.sleep??8;$('energy').value=l.energy||'Normal';
+ $('exercise').value=l.exercise||'Gym / workout';$('money').value=l.money??0;$('trigger').value=l.trigger||'';$('notes').value=l.notes||'';
+ document.querySelectorAll('.sym').forEach(x=>x.checked=(l.symptoms||[]).includes(x.value));
+ $('message').textContent='';render();
+}
+$('wc').oninput=()=> $('wcv').textContent=$('wc').value;
+$('cc').oninput=()=> $('ccv').textContent=$('cc').value;
+$('date').onchange=load;
+$('start').onchange=()=>{if(!$('start').value)return;state.start=$('start').value;persist();render();load()};
+$('save').onclick=()=>{
+ let d=$('date').value,n=dayNo(d);if(!d||n<1||n>90){$('message').textContent='Choose a date within your 90-day plan.';return}
+ state.logs[d]={date:d,weed:$('weed').checked,cig:$('cig').checked,wc:+$('wc').value,cc:+$('cc').value,mood:$('mood').value,sleep:+$('sleep').value,energy:$('energy').value,symptoms:[...document.querySelectorAll('.sym:checked')].map(x=>x.value),exercise:$('exercise').value,money:+$('money').value,trigger:$('trigger').value,notes:$('notes').value};
+ persist();$('message').textContent='✓ Saved on this device.';render();
+};
+$('clear').onclick=()=>{if(confirm('Clear the form? This will not delete a saved log.')){document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);$('wc').value=0;$('cc').value=0;$('wcv').textContent='0';$('ccv').textContent='0';$('mood').value='Good 😊';$('sleep').value=8;$('energy').value='Normal';$('exercise').value='Gym / workout';$('money').value=0;$('trigger').value='';$('notes').value=''}};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Recovery90-Backup.json';a.click();URL.revokeObjectURL(url);$('backupMsg').textContent='Backup export started. Save it somewhere private.'};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let parsed=JSON.parse(await f.text());if(!parsed.start||!parsed.logs||typeof parsed.logs!=='object')throw Error('Invalid backup file');if(!confirm('Restore this backup? It will replace current tracker data.'))return;state=parsed;persist();$('start').value=state.start;load();$('backupMsg').textContent='Backup restored.'}catch(err){$('backupMsg').textContent='Could not restore: '+err.message}e.target.value=''};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+load();
+</script>
+</body></html>
